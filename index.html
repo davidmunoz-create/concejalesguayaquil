@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidatos a concejal de Guayaquil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Visor compacto con los colores de Ecuavisa: franja azul, selector de circunscripción, listas de concejales */
+  --navy:#001787;
+  --blue:#002b8c;
+  --yellow:#fdda00;
+  --teal:#158881;
+  --ink:#18243e;
+  --muted:#636b7d;
+  --line:#dfe3ea;
+  --bg:#ffffff;
+  --soft:#f3f5f9;
+  --font:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.4}
+.visor{max-width:720px;margin:0 auto;padding:16px}
+.head{background:var(--navy);color:#fff;border-radius:10px 10px 0 0;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.tag{background:var(--yellow);color:var(--navy);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.head h1{margin:0;font-size:1.15rem;font-weight:700;line-height:1.2;text-wrap:balance}
+.box{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:16px 18px 18px}
+.campo{display:grid;gap:4px}
+.campo label{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23001787' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:6px;padding:10px 34px 10px 12px;cursor:pointer}
+select:focus-visible{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--navy)}
+.vacio{margin-top:16px;padding:22px 16px;border:1px dashed var(--line);border-radius:8px;text-align:center;color:var(--muted);font-size:.95rem}
+.res{margin-top:16px}
+.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--teal);padding-bottom:6px}
+.res-head h2{margin:0;font-size:1.2rem;font-weight:800;color:var(--navy)}
+.info{margin:10px 0 4px;padding:10px 12px;background:var(--soft);border-left:4px solid var(--yellow);border-radius:4px;font-size:.88rem}
+.info b{color:var(--navy)}
+.res-head span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.lista{border-bottom:1px solid var(--line);padding:12px 0}
+.lista summary{list-style:none;display:grid;grid-template-columns:4.2rem 1fr auto;gap:12px;align-items:center;cursor:pointer}
+.lista summary::-webkit-details-marker{display:none}
+.lista summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:4px}
+.num{background:var(--navy);color:var(--yellow);font-weight:800;font-size:.85rem;text-align:center;border-radius:5px;padding:6px 4px;font-variant-numeric:tabular-nums;line-height:1.1}
+.num small{display:block;color:#fff;font-weight:500;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+.org{font-weight:700;font-size:.98rem}
+.chev{color:var(--blue);font-size:.8rem;font-weight:700;white-space:nowrap}
+.lista[open] .chev .ver{display:none}
+.lista:not([open]) .chev .ocultar{display:none}
+ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+ol li{display:grid;grid-template-columns:4.2rem 1fr;gap:12px;align-items:baseline}
+.pos{text-align:center;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.nom{font-weight:600}
+.sup{color:var(--muted);font-size:.83rem}
+.fuente{margin-top:12px;color:var(--muted);font-size:.75rem}
+.fuente a{color:var(--blue)}
+@media (max-width:480px){
+  .visor{padding:10px}
+  .head{flex-direction:column;align-items:flex-start;gap:6px}
+  .lista summary{grid-template-columns:3.6rem 1fr}
+  .chev{display:none}
+  ol li{grid-template-columns:3.6rem 1fr}
+}
+</style>
+</head>
+<body>
+<div class="visor">
+  <div class="head">
+    <span class="tag">Seccionales 2026</span>
+    <h1>¿Quiénes son los candidatos a concejal de Guayaquil en su circunscripción?</h1>
+  </div>
+  <div class="box">
+    <div class="campo">
+      <label for="circ">Circunscripción</label>
+      <select id="circ"><option value="">Seleccione</option></select>
+    </div>
+    <p class="fuente" style="margin-top:8px">¿No sabe cuál es su circunscripción? Revise en qué parroquia vota en la consulta del lugar de votación del CNE.</p>
+    <div id="out"><p class="vacio">Elija una circunscripción para ver las listas y sus candidatos a concejal.</p></div>
+    <p class="fuente">Fuente: Consejo Nacional Electoral (CNE), portal Voto Informado, consultado el 16 de noviembre de 2026. Incluye las tres circunscripciones urbanas y la rural de Guayaquil, con 21 listas y 80 candidaturas principales. Para revisar planes de trabajo y perfiles, consulte <a href="https://votoinformado.cne.gob.ec/">votoinformado.cne.gob.ec</a>.</p>
+  </div>
+</div>
+
+<script>
+const DATA = [{"id":"1","nombre":"Circunscripción urbana 1","listas":[["2-18","DESPIERTA, UNIDAD POR LA PATRIA",[["GUILLERMO LEONES","KARLA ARELLANO PALOMINO"],["FATIMA PALMA MANTILLA","JUAN CARLOS VALLEJO"],["LUIS CABESA ESPAÑA","JARETH CEDEÑO RODAS"],["MELIDA FERNANDEZ","JONATHAN VALVERDE"],["PABLO REDIN","JANETH QUITO"]]],["3","PARTIDO SOCIEDAD PATRIÓTICA 21 DE ENERO",[["CINDY VILLACRES HIDALGO","IVAN DARIO CASTRO"],["MIGUEL ALBERTO LUNA","MARIA CORNEJO ASIN"],["ERIKA ORDOÑEZ MONTAÑO","STEVEN CAMPOVERDE ZHUNE"],["JOSE LOOR BERNAL","JOYCE KATHERINE GARCIA"],["JAMILET VITERI CHOEZ","JIMMY MOLINA"]]],["6-75","PSC - MADERA DE GUERRERO",[["HENRY DUEÑAS VELEZ","EMA BASANTES HUMANANTE"],["MARIA DEL CARMEN CASTRO GARCIA","NECKER SERRANO CASTRO"],["SIXTO GEOVANNY ROBAYO","ROMINA GUERRERO"],["MARTHA SANCHEZ QUINDE","JERIKO BAJAÑA"],["ELIEZER MORA CORONEL","KAREN HERRERA SANCHEZ"]]],["7","MOVIMIENTO ACCION DEMOCRATICA NACIONAL, ADN",[["ZAIDA ROVIRA","GIUSEPPE CAVANNA"],["LEONEL FUENTES SAENZ","BELLA LOZANO"],["NICOLE SACA","HILTON QUIÑONEZ"],["DAVID PEREZ","DANNA ARIAS"],["ELSA CALI","JOEL AVILA"]]],["17","PARTIDO SOCIALISTA ECUATORIANO",[["ARTURO ESCALA VARAS","GHISLAINE VILLEGAS ARREAGA"],["CARLA HARO BARRE","GLER VALVERDE CUERO"],["JOHNNY CAJAMARCA ALARCON","FATIMA CAICEDO JUSTICIA"],["SHIRLEY ALDAS MALAVE","JEFFERSON MINA AREVALO"],["CARLOS VIZUETE PACHECO","JOSSELYNE RUA PERLAZA"]]],["21","MOVIMIENTO CREO, CREANDO OPORTUNIDADES",[["HUGO SORIANO","MARIA MERCEDES CRUZ"],["VIVIANA DELGADO","LENIN BASTIDAS MORAN"],["ABRAHAM AGUIRRE","ANGIE AGUIRRE"],["ANDREINA LUCIN","DAVID PEZO"],["VICTOR NAVARRETE","MARIA JOSE ORDOÑEZ"]]]],"escanos":5,"parroquias":"Ximena, Febres Cordero y García Moreno"},{"id":"2","nombre":"Circunscripción urbana 2","listas":[["2-18","DESPIERTA, UNIDAD POR LA PATRIA",[["MADELYNE CARANQUI","HUGO CHANGO"],["KEVIN VEINTIMILLA","MARIUXI OBANDO"],["MONICA CABRERA","ALEX GIRON SILVA"],["JOHAN CANTOS RODRIGUEZ","NICOLE PACHAY"]]],["3","PARTIDO SOCIEDAD PATRIÓTICA 21 DE ENERO",[["FRANZ PINZON","BETSY SILVA CAICEDO"],["SONNIA MONTALVO FLORES","GASTON LOY CORREA"],["JUNIOR BURGOS GARCIA","STEFANIE DUMES ABAD"],["GINA MORAN MORA","CARLOS CERVANTES ARRIAGA"]]],["6-75","PSC - MADERA DE GUERRERO",[["CINTHIA GARCIA GARCIA","MARIO DAVILA ARAGUNDI"],["UFREDO BORBOR MALDONADO","NIURKA SEGOVIA CHALAN"],["KIMBERLY LLAMUCA YANZAPANTA","STALYN PALACIOS CANDO"],["OSCAR GOMEZ GOMEZ","SHARICK CARRERA URBANO"]]],["7","MOVIMIENTO ACCION DEMOCRATICA NACIONAL, ADN",[["FERNANDO VILLARROEL","ANDREA GONZALES"],["LINDSY MACIAS","CARLOS TIERRAS"],["FEDERICO MORAN","LUISANA PUGA"],["NAYELLI BURGOS","HOLGER CABEZAS"]]],["17","PARTIDO SOCIALISTA ECUATORIANO",[["EMILY VERA AGUIÑO","RONALD BERMUDEZ PEÑA"],["JEAN IÑIGUEZ MACIAS","JULY ALVAREZ LOOR"],["ANA FUENTES CONDOY","LUIS MERO COLLAGUAZO"],["PABLO MUÑOZ ROMERO","CARMEN FLORES REINOSO"]]]],"escanos":4,"parroquias":"Pascuales"},{"id":"3","nombre":"Circunscripción urbana 3","listas":[["3","PARTIDO SOCIEDAD PATRIÓTICA 21 DE ENERO",[["MAURICIO RIERA","MARIA MATUTE MONTESDEOCA"],["SHIRLEY CHOEZ","LUIS MORANTE ABAD"],["LUIS LOY CASTRO","CLAUDIA CASSIS SANTOS"],["KRYSTEL CARRANZA CRUZATI","PEDRO HIDALGO ELINAN"],["RONALD MIELES","CAROLINA TROYA CUBIÑA"]]],["6-75","PSC - MADERA DE GUERRERO",[["LUISA DELGADILLO COBOS","GUSTAVO RIVADENEIRA ROMERO"],["STEVEN HIDALGO GARCIA","EMELY PROAÑO NAVARRO"],["PATRICIA AVILES BAQUERIZO","DANIEL PACHECO ALTAMIRANO"],["MARCO CASTILLO DAVILA","EUGENIA VERGARA CEVALLOS"],["ODARA ADUM FLORIL","EMILIO MOROCHO"]]],["7","MOVIMIENTO ACCION DEMOCRATICA NACIONAL, ADN",[["JUAN REYES","ANDREA MUÑOZ"],["LESLY BARRE","KEVIN CHICA"],["FRANCISCO ESTRELLA","GIANELA GUERRERO"],["ANDREA CANTOS","ROMMEL RUANO MITE"],["JUAN LANDETA","INGRID MERCHAN"]]],["17","PARTIDO SOCIALISTA ECUATORIANO",[["JUANA MONTERO PINARGOTE","DAVID ALVAREZ KRONFLE"],["JUAN VARELES CABRERA","NAHOMY BAQUE BAQUERIZO"],["MARIA ALMAN COROZO","HANSEL ALAJO MURILLO"],["LUIS MOSQUERA MENDEZ","ANGELICA FREIRE GUEVARA"],["MARIA LEON SALAZAR","JOSE RUIZ CASTILLO"]]],["21","MOVIMIENTO CREO, CREANDO OPORTUNIDADES",[["DAVID GONZAGA GARCES","MYRHUSKA MOREIRA"],["LEANA MIRANDA","STIVEN CRUZ"],["JOSE VELIZ","JESSICA DE LOS ANGELES BAZURTO"],["SHELLY ESCOBAR","KEVIN RICAURTE DUMES"],["RONALD PLUAS MOSQUERA","INES PACHECO"]]]],"escanos":5,"parroquias":"Tarqui, Letamendi, Urdaneta, Sucre, Rocafuerte, Ayacucho, Bolívar (Sagrario), Carbo (Concepción), Nueve de Octubre, Olmedo (San Alejo) y Roca"},{"id":"rural","nombre":"Circunscripción rural","listas":[["3","PARTIDO SOCIEDAD PATRIÓTICA 21 DE ENERO",[["DIANA PANCHANO","IGNACIO DE JESUS SOLORZANO"]]],["6-75","PSC - MADERA DE GUERRERO",[["JORGE ENRIQUE BANCHON ADUM","JACKELINE MERA VERA"]]],["7","MOVIMIENTO ACCION DEMOCRATICA NACIONAL, ADN",[["EDSON STALIN CHICHANDA BRIONES","ANAIS MUJICA"]]],["17","PARTIDO SOCIALISTA ECUATORIANO",[["MANUEL ROMERO MERCHAN","KARLA AVILES ALVAREZ"]]],["21","MOVIMIENTO CREO, CREANDO OPORTUNIDADES",[["GIANELLA PEREZ DE LA TORRE","ANTHONY CASTILLO NORIEGA"]]]],"escanos":1,"parroquias":"Juan Gómez Rendón (Progreso), Morro, Posorja, Puná y Tenguel"}];
+const MIN = new Set(['DE','DEL','LA','LAS','LOS','Y']);
+const titulo = s => s.toLowerCase().split(' ').map((w, i) => (i > 0 && MIN.has(w.toUpperCase())) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+const sel = document.getElementById('circ');
+const out = document.getElementById('out');
+for (const c of DATA) sel.add(new Option(c.nombre, c.id));
+
+sel.addEventListener('change', () => {
+  const c = DATA.find(x => x.id === sel.value);
+  if (!c) { out.innerHTML = '<p class="vacio">Elija una circunscripción para ver las listas y sus candidatos a concejal.</p>'; return; }
+  const total = c.listas.reduce((a, l) => a + l[2].length, 0);
+  out.innerHTML = '<div class="res"><div class="res-head"><h2>' + esc(c.nombre) + '</h2><span>' + c.listas.length + ' listas · ' + total + (total === 1 ? ' candidato' : ' candidatos') + '</span></div><div class="info"><b>Parroquias:</b> ' + esc(c.parroquias) + '<br><b>Concejales que se eligen:</b> ' + c.escanos + '</div>' +
+    c.listas.map(([lista, org, cands]) =>
+      '<details class="lista"><summary><div class="num"><small>Lista</small>' + esc(lista) + '</div><div class="org">' + esc(org) + '</div><span class="chev"><span class="ver">Ver candidatos</span><span class="ocultar">Ocultar</span></span></summary><ol>' +
+      cands.map(([p, s], i) => '<li><span class="pos">' + (i + 1) + '</span><div><div class="nom">' + esc(titulo(p)) + '</div>' + (s ? '<div class="sup">Suplente: ' + esc(titulo(s)) + '</div>' : '') + '</div></li>').join('') +
+      '</ol></details>'
+    ).join('') + '</div>';
+});
+</script>
+</body>
+</html>
