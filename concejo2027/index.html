@@ -5,50 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Así queda el Concejo de Guayaquil 2027-2031</title>
 <style>
-  :root{
-    --pse:#1AA7C9; --adn:#6A3FA0; --psc:#D9A30F; --pend:#B8BDC4;
-    --ink:#1D2129; --ink2:#5A616C; --line:#E3E6EA; --bg:#F4F5F7; --card:#FFFFFF;
-  }
+  :root{--pse:#1AA7C9;--adn:#6A3FA0;--psc:#D9A30F;--ink:#1D2129;--ink2:#5A616C;--line:#E3E6EA;--bg:#F4F5F7}
   *{box-sizing:border-box}
   body{margin:0;font-family:"Barlow","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
   .wrap{max-width:980px;margin:0 auto;padding:20px 14px 16px}
   h1{font-size:24px;line-height:1.2;margin:0 0 6px;text-align:center}
-  .sub{font-size:15px;color:var(--ink2);text-align:center;margin:0 0 14px}
-  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 0 16px;font-size:14px}
-  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sub{font-size:15px;color:var(--ink2);text-align:center;margin:0 0 12px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 0 12px;font-size:14px}
+  .legend span,.tally span{display:inline-flex;align-items:center;gap:6px}
   .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
   .dot.pend{background:repeating-linear-gradient(45deg,var(--adn) 0 3px,var(--pse) 3px 6px)}
   .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}
   .tab{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border-radius:6px;border:1px solid #CDD2D8;background:#fff;color:var(--ink);cursor:pointer}
   .tab[aria-selected="true"]{background:#2E2A3B;color:#fff;border-color:#2E2A3B}
   .tab:focus-visible{outline:2px solid var(--adn);outline-offset:2px}
-  .stage{position:relative}
-  .card{display:none}
+  .card{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px}
   .card.on{display:block}
+  .card h2{font-size:17px;margin:0 0 2px}
+  .card .meta{font-size:13px;color:var(--ink2);margin:0 0 6px}
+  svg{display:block;width:100%;max-width:470px;margin:0 auto;height:auto;overflow:visible}
+  .card.total svg{max-width:560px}
+  .seat{cursor:pointer}
+  .seat:focus{outline:none}
+  .seat:focus .ring,.seat:hover .ring{stroke-width:7}
+  .count{font-size:30px;font-weight:700;fill:var(--ink)}
+  .countlbl{font-size:12px;fill:var(--ink2)}
+  .vlab{font-size:13px;fill:var(--ink);text-anchor:middle}
+  .vlab.b{font-weight:700;font-size:15px}
+  .tally{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px;margin:6px 0 8px}
+  ul.names{list-style:none;margin:0 auto;padding:8px 0 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45;max-width:420px}
+  ul.names li{display:flex;align-items:center;gap:8px;margin:3px 0}
+  ul.names img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:3px solid;flex:none}
+  ul.names small{color:var(--ink2)}
+  .dispute{font-size:14px;max-width:460px;margin:6px auto 0;padding:8px 10px;background:#F7F7F9;border-radius:8px;line-height:1.45;text-align:center}
   .nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0 0}
   .nav button{font:inherit;font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid #CDD2D8;background:#fff;cursor:pointer}
   .nav button:disabled{opacity:.35;cursor:default}
   .nav span{font-size:13px;color:var(--ink2)}
-  .card ul.names{max-width:420px;margin:0 auto}
-  .card .dispute{max-width:460px;margin:6px auto 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px}
-  .card h2{font-size:17px;margin:0 0 2px}
-  .card .meta{font-size:13px;color:var(--ink2);margin:0 0 6px}
-  svg{display:block;width:100%;max-width:340px;margin:0 auto;height:auto;overflow:visible}
-  .card svg{max-width:460px}
-  .card.total svg{max-width:520px}
-  .seat{stroke:#fff;stroke-width:2;cursor:pointer;transition:opacity .15s}
-  .seat:hover,.seat:focus{opacity:.8;outline:none}
-  .count{font-size:30px;font-weight:700;fill:var(--ink)}
-  .countlbl{font-size:12px;fill:var(--ink2)}
-  .tally{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px;margin:4px 0 8px}
-  .tally b{font-weight:700}
-  .tally span{display:inline-flex;align-items:center;gap:5px}
-  ul.names{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
-  ul.names li{display:flex;align-items:center;gap:8px}
-  ul.names small{color:var(--ink2)}
-  .dispute{font-size:14px;margin:6px 0 0;padding:8px 10px;background:#F7F7F9;border-radius:8px;line-height:1.45}
-  .note{font-size:12px;color:var(--ink2);margin:14px 2px 0;line-height:1.45}
+  .note{font-size:12px;color:var(--ink2);margin:12px 2px 0;line-height:1.45}
   #tip{position:fixed;pointer-events:none;background:#1D2129;color:#fff;font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:240px;z-index:5}
   @media (max-width:640px){h1{font-size:20px}.tab{font-size:13px;padding:6px 9px}}
 </style>
@@ -64,95 +58,91 @@
     <span><i class="dot pend"></i>En disputa</span>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="stage" id="grid"></div>
-  <div class="nav"><button id="prev" aria-label="Anterior">‹ Anterior</button><span id="pos"></span><button id="next" aria-label="Siguiente">Siguiente ›</button></div>
+  <div id="stage"></div>
+  <div class="nav"><button id="prev">‹ Anterior</button><span id="pos"></span><button id="next">Siguiente ›</button></div>
   <p class="note">Resultados preliminares del CNE. Circunscripciones urbanas con cortes del mediodía del 30 de noviembre de 2026; circunscripción rural con corte de las 13:25. Los nombres siguen el orden de las listas inscritas.</p>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
-const P={
-  PSE:{name:"Partido Socialista Ecuatoriano",short:"PSE",c:"var(--pse)"},
-  ADN:{name:"ADN",short:"ADN",c:"var(--adn)"},
-  PSC:{name:"PSC-Madera de Guerrero",short:"PSC",c:"var(--psc)"},
-  PEND:{name:"En disputa",short:"En disputa",c:"url(#hatch)"}
-};
+const P={PSE:{name:"Partido Socialista Ecuatoriano",short:"PSE",c:"#1AA7C9"},ADN:{name:"ADN",short:"ADN",c:"#6A3FA0"},PSC:{name:"PSC-Madera de Guerrero",short:"PSC",c:"#D9A30F"},PEND:{name:"En disputa",short:"En disputa",c:null}};
 const ORDER=["PSE","ADN","PSC","PEND"];
 const C=[
- {id:"u1",title:"Circunscripción urbana 1",meta:"Ximena, Febres Cordero y García Moreno · 5 escaños",
-  seats:[["PSE","Arturo Escala Varas"],["PSE","Carla Haro Barre"],["ADN","Zaida Rovira"],["ADN","Leonel Fuentes Sáenz"],["PSC","Henry Dueñas Vélez"]]},
- {id:"u2",title:"Circunscripción urbana 2",meta:"Pascuales · 4 escaños",
-  seats:[["PSE","Emily Vera Aguiño"],["PSE","Jean Iñiguez Macías"],["ADN","Fernando Villarroel"],["PSC","Cinthia García García"]]},
- {id:"u3",title:"Circunscripción urbana 3",meta:"Tarqui y parroquias del centro · 5 escaños",
-  seats:[["PSE","Juana Montero Pinargote"],["PSE","Juan Vareles Cabrera"],["ADN","Juan José Reyes"],["ADN","Lesly Barre"],["PSC","Luisa Delgadillo Cobos"]]},
- {id:"r",title:"Circunscripción rural",meta:"Progreso, El Morro, Posorja, Puná y Tenguel · 1 escaño",
-  seats:[["PEND","Edson Chichanda Briones (ADN) o Manuel Romero Merchán (PSE)"]],
-  dispute:true}
+ {id:"u1",tab:"Urbana 1",title:"Circunscripción urbana 1",meta:"Ximena, Febres Cordero y García Moreno · 5 escaños",
+  seats:[["PSE","Arturo Escala Varas","escala"],["PSE","Carla Haro Barre","haro"],["ADN","Zaida Rovira","rovira"],["ADN","Leonel Fuentes Sáenz","fuentes"],["PSC","Henry Dueñas Vélez","duenas"]]},
+ {id:"u2",tab:"Urbana 2",title:"Circunscripción urbana 2",meta:"Pascuales · 4 escaños",
+  seats:[["PSE","Emily Vera Aguiño","vera"],["PSE","Jean Iñiguez Macías","iniguez"],["ADN","Fernando Villarroel","villarroel"],["PSC","Cinthia García García","garcia"]]},
+ {id:"u3",tab:"Urbana 3",title:"Circunscripción urbana 3",meta:"Tarqui y parroquias del centro · 5 escaños",
+  seats:[["PSE","Juana Montero Pinargote","montero"],["PSE","Juan Vareles Cabrera","vareles"],["ADN","Juan José Reyes","reyes"],["ADN","Lesly Barre","barre"],["PSC","Luisa Delgadillo Cobos","delgadillo"]]},
+ {id:"r",tab:"Rural",title:"Circunscripción rural",meta:"Progreso, El Morro, Posorja, Puná y Tenguel · 1 escaño",
+  seats:[["PEND","En disputa: Edson Chichanda Briones (ADN) o Manuel Romero Merchán (PSE)",null]],
+  rivals:[["ADN","Edson Chichanda","chichanda","12 639","36,05 %"],["PSE","Manuel Romero","romero","12 482","35,6 %"]]}
 ];
+const total={id:"t",tab:"Concejo completo",title:"Concejo completo",meta:"14 escaños definidos y 1 en disputa",total:true,seats:C.flatMap(c=>c.seats)};
+const ALL=[total,...C];
 
 function layout(n,R0,R1){
-  // rows of a hemicycle; returns positions sorted left to right by angle
-  if(n<=5){
-    const r=R1, pts=[];
-    if(n===1) return [{x:0,y:-r*0.42,r:r*0.3}];
-    const rad=Math.min(r*0.2, r*0.72*Math.sin(Math.PI/(2*n))*0.86);
-    for(let i=0;i<n;i++){const a=Math.PI-(i+0.5)*Math.PI/n;pts.push({x:r*0.72*Math.cos(a),y:-r*0.72*Math.sin(a),r:rad,a})}
-    return pts;
-  }
-  const rows=[{rr:R0,k:Math.round(n*R0/(R0+R1))},{rr:R1,k:0}];rows[1].k=n-rows[0].k;
-  const pts=[];const rad=(R1-R0)*0.32;
-  rows.forEach(({rr,k})=>{for(let i=0;i<k;i++){const a=Math.PI-(i+0.5)*Math.PI/k;pts.push({x:rr*Math.cos(a),y:-rr*Math.sin(a),r:rad,a})}});
+  if(n<=5){const r=R1,pts=[];const rad=Math.min(r*0.2,r*0.72*Math.sin(Math.PI/(2*n))*0.86);
+    for(let i=0;i<n;i++){const a=Math.PI-(i+0.5)*Math.PI/n;pts.push({x:r*0.72*Math.cos(a),y:-r*0.72*Math.sin(a),r:rad,a})}return pts}
+  const k0=Math.round(n*R0/(R0+R1)),rows=[[R0,k0],[R1,n-k0]],pts=[],rad=(R1-R0)*0.36;
+  rows.forEach(([rr,k])=>{for(let i=0;i<k;i++){const a=Math.PI-(i+0.5)*Math.PI/k;pts.push({x:rr*Math.cos(a),y:-rr*Math.sin(a),r:rad,a})}});
   return pts.sort((p,q)=>q.a-p.a);
 }
-
-const tip=document.getElementById('tip');
-function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+12,innerWidth-250);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
-function hideTip(){tip.style.opacity=0}
-
-function card(c,isTotal){
-  const n=c.seats.length;
-  const W=360,H=isTotal?205:160,R1=isTotal?160:150,R0=isTotal?100:0;
-  const seats=[...c.seats].sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
-  const pts=layout(n,R0,R1);
-  const counts={};seats.forEach(s=>counts[s[0]]=(counts[s[0]]||0)+1);
-  let svg=`<svg viewBox="${-W/2} ${-H+12} ${W} ${H}" role="img" aria-label="${c.title}: ${ORDER.filter(k=>counts[k]).map(k=>counts[k]+' '+P[k].short).join(', ')}">
-  <defs><pattern id="hatch-${c.id}" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--pse)"/><rect width="5" height="10" fill="var(--adn)"/></pattern></defs>`;
-  pts.forEach((p,i)=>{const [k,nm]=seats[i];
-    svg+=`<circle class="seat" tabindex="0" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${k==='PEND'?`url(#hatch-${c.id})`:P[k].c}" data-tip="<b>${nm}</b><br>${P[k].name}"/>`});
-  if(isTotal) svg+=`<text class="count" x="0" y="-22" text-anchor="middle">15</text><text class="countlbl" x="0" y="-4" text-anchor="middle">concejales</text>`;
-  svg+=`</svg>`;
-  const tally=ORDER.filter(k=>counts[k]).map(k=>`<span><i class="dot ${k==='PEND'?'pend':''}" style="${k==='PEND'?'':'background:'+P[k].c}"></i><b>${counts[k]}</b> ${P[k].short}</span>`).join('');
-  let body='';
-  if(c.dispute){
-    body=`<div class="dispute"><span style="display:block"><i class="dot" style="background:var(--adn);margin-right:6px;vertical-align:-1px"></i>Edson Chichanda Briones (ADN): <b>12&nbsp;639</b>&nbsp;votos (36,05&nbsp;%)</span>
-    <span style="display:block"><i class="dot" style="background:var(--pse);margin-right:6px;vertical-align:-1px"></i>Manuel Romero Merchán (PSE): <b>12&nbsp;482</b>&nbsp;votos (35,6&nbsp;%)</span>
-    <b>Diferencia: 157 votos</b>, con 8 de 166 actas pendientes.</div>`;
-  } else if(!isTotal){
-    body=`<ul class="names">${seats.map(([k,nm])=>`<li><i class="dot" style="background:${P[k].c}"></i>${nm} <small>${P[k].short}</small></li>`).join('')}</ul>`;
-  }
-  return `<section class="card${isTotal?' total':''}" role="tabpanel"><h2>${c.title}</h2><p class="meta">${c.meta}</p>${svg}<div class="tally">${tally}</div>${body}</section>`;
+function seatSVG(id,i,x,y,r,k,nm,img){
+  const tip=`<b>${nm}</b>${k==='PEND'?'':'<br>'+P[k].name}`;
+  if(k==='PEND') return `<g class="seat" tabindex="0" data-tip="${tip}"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hatch-${id})"/><circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="2"/></g>`;
+  const sw=Math.max(3,r*0.16);
+  return `<g class="seat" tabindex="0" data-tip="${tip}"><clipPath id="cp-${id}-${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>
+   <circle cx="${x}" cy="${y}" r="${r}" fill="#E9ECEF"/>
+   <image href="fotos/${img}.jpg" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" clip-path="url(#cp-${id}-${i})" preserveAspectRatio="xMidYMid slice"/>
+   <circle class="ring" cx="${x}" cy="${y}" r="${r-sw/2}" fill="none" stroke="${P[k].c}" stroke-width="${sw}"/></g>`;
 }
-
-const total={id:"t",title:"Concejo completo",meta:"14 escaños definidos y 1 en disputa",seats:C.flatMap(c=>c.seats.map(s=>[s[0],s[1]+(s[0]==='PEND'?'':' · '+c.title)]))};
-document.getElementById('grid').innerHTML=card(total,true)+C.map(c=>card(c,false)).join('');
-const labels=["Concejo completo","Urbana 1","Urbana 2","Urbana 3","Rural"];
+function card(c){
+  const defs=`<defs><pattern id="hatch-${c.id}" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="${P.PSE.c}"/><rect width="5" height="10" fill="${P.ADN.c}"/></pattern></defs>`;
+  let svg, body='';
+  const seats=[...c.seats].sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
+  const counts={};seats.forEach(s=>counts[s[0]]=(counts[s[0]]||0)+1);
+  if(c.rivals){
+    const r=58;
+    svg=`<svg viewBox="-180 -150 360 198" role="img" aria-label="${c.title}: escaño en disputa">${defs}`+
+      c.rivals.map(([k,nm,img,v,pc],i)=>{const x=i?88:-88;return seatSVG(c.id,i,x,-80,r,k,nm,img)+
+      `<text class="vlab" x="${x}" y="2" style="font-weight:600">${nm}</text><text class="vlab b" x="${x}" y="22">${v} votos</text><text class="vlab" x="${x}" y="40">${P[k].short} · ${pc}</text>`}).join('')+
+      `<text class="vlab" x="0" y="-74" style="font-size:14px;fill:#5A616C">vs.</text></svg>`;
+    body=`<div class="dispute"><b>Diferencia: 157 votos</b> a favor de Edson Chichanda Briones (ADN), con 8 de 166 actas pendientes. Si se invierte, conservaría el escaño Manuel Romero Merchán (PSE).</div>`;
+  } else {
+    const n=seats.length,W=360,H=c.total?205:160,R1=c.total?160:150,R0=c.total?100:0;
+    const pts=layout(n,R0,R1);
+    svg=`<svg viewBox="${-W/2} ${-H+12} ${W} ${H}" role="img" aria-label="${c.title}: ${ORDER.filter(k=>counts[k]).map(k=>counts[k]+' '+P[k].short).join(', ')}">${defs}`+
+      pts.map((p,i)=>seatSVG(c.id,i,+p.x.toFixed(1),+p.y.toFixed(1),+p.r.toFixed(1),seats[i][0],seats[i][1],seats[i][2])).join('')+
+      (c.total?`<text class="count" x="0" y="-22" text-anchor="middle">15</text><text class="countlbl" x="0" y="-4" text-anchor="middle">concejales</text>`:'')+`</svg>`;
+    if(!c.total) body=`<ul class="names">${seats.map(([k,nm,img])=>`<li><img src="fotos/${img}.jpg" alt="" style="border-color:${P[k].c}">${nm} <small>${P[k].short}</small></li>`).join('')}</ul>`;
+  }
+  const tally=ORDER.filter(k=>counts[k]).map(k=>`<span><i class="dot ${k==='PEND'?'pend':''}" style="${k==='PEND'?'':'background:'+P[k].c}"></i><b>${counts[k]}</b> ${P[k].short}</span>`).join('');
+  return `<section class="card${c.total?' total':''}" role="tabpanel"><h2>${c.title}</h2><p class="meta">${c.meta}</p>${svg}${c.rivals?'':`<div class="tally">${tally}</div>`}${body}</section>`;
+}
+document.getElementById('stage').innerHTML=ALL.map(card).join('');
+const tip=document.getElementById('tip');
+function showTip(x,y,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(x+12,innerWidth-250)+'px';tip.style.top=(y+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+document.querySelectorAll('.seat').forEach(el=>{
+  el.addEventListener('mousemove',e=>showTip(e.clientX,e.clientY,el.dataset.tip));
+  el.addEventListener('mouseleave',hideTip);
+  el.addEventListener('focus',()=>{const b=el.getBoundingClientRect();showTip(b.right,b.top,el.dataset.tip)});
+  el.addEventListener('blur',hideTip);
+});
+function post(){parent.postMessage({frameHeight:document.documentElement.scrollHeight},'*')}
 const tabsEl=document.getElementById('tabs'),cards=[...document.querySelectorAll('.card')];
-tabsEl.innerHTML=labels.map((l,i)=>`<button class="tab" role="tab" aria-selected="false" data-i="${i}">${l}</button>`).join('');
+tabsEl.innerHTML=ALL.map((c,i)=>`<button class="tab" role="tab" aria-selected="false" data-i="${i}">${c.tab}</button>`).join('');
 const tabs=[...tabsEl.children];let cur=0;
-function go(i){cur=Math.max(0,Math.min(cards.length-1,i));cards.forEach((c,j)=>c.classList.toggle('on',j===cur));tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===cur);b.tabIndex=j===cur?0:-1});
-  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===cards.length-1;document.getElementById('pos').textContent=`${cur+1} de ${cards.length}`;hideTip();setTimeout(post,30)}
+function go(i){cur=Math.max(0,Math.min(cards.length-1,i));cards.forEach((c,j)=>c.classList.toggle('on',j===cur));
+  tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===cur);b.tabIndex=j===cur?0:-1});
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===cards.length-1;
+  document.getElementById('pos').textContent=`${cur+1} de ${cards.length}`;hideTip();setTimeout(post,30)}
 tabs.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
 tabsEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);tabs[cur].focus()}if(e.key==='ArrowLeft'){go(cur-1);tabs[cur].focus()}});
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
-let sx=null;document.getElementById('grid').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
-document.getElementById('grid').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
-document.querySelectorAll('.seat').forEach(el=>{
-  el.addEventListener('mousemove',e=>showTip(e,el.dataset.tip));
-  el.addEventListener('mouseleave',hideTip);
-  el.addEventListener('focus',()=>{const b=el.getBoundingClientRect();showTip({clientX:b.right,clientY:b.top},el.dataset.tip)});
-  el.addEventListener('blur',hideTip);
-});
-// iframe auto-height
-function post(){parent.postMessage({frameHeight:document.documentElement.scrollHeight},'*')}
+let sx=null;const st=document.getElementById('stage');
+st.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+st.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
 addEventListener('load',post);addEventListener('resize',post);
 go(0);
 </script>
